@@ -4,467 +4,582 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1f4d3a">
+<meta name="apple-mobile-web-app-title" content="5th St Trash">
+<meta name="theme-color" content="#184c39">
 <meta name="format-detection" content="telephone=yes">
-<title>181 5th St — Trash Calendar</title>
+<meta name="description" content="Trash & recycling pickup calendar for Fifth Street and the Monday-recycling streets in Cresskill, NJ. Through December 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cresskill Trash & Recycling — 5th St area">
+<meta property="og:description" content="Tap any day to see what goes out: paper, bottles & cans, trash, furniture/bulk, metal, yard waste. Through Dec 2026.">
+<title>Cresskill Trash & Recycling — 5th St area</title>
 <style>
-:root {
-  --bg:#f2eee5; --ink:#17201b; --muted:#5f675f; --card:#fffdf8; --line:#d8d0c2;
-  --green:#1f4d3a; --paper:#245ea8; --commingle:#b45309; --garbage:#374151;
-  --bulk:#6b21a8; --metal:#0f766e; --yard:#3f6212; --holiday:#9a3412; --leaf:#0369a1;
+:root{
+  --bg:#eef2ea; --card:#fffdf8; --ink:#16201b; --muted:#616a61; --line:#ded7c9;
+  --green:#184c39; --green-2:#2f6b4f;
+  --paper:#1f5fae; --commingle:#c25e0a; --garbage:#414b56; --bulk:#7a2fb0;
+  --metal:#0e7c72; --yard:#4d7c15; --holiday:#b23a1e; --leaf:#0b74b8;
+  --ring:0 0 0 2px rgba(24,76,57,.9);
+  --shadow:0 8px 26px rgba(20,30,24,.10);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(180deg,#e7efe8 0%,var(--bg) 180px);
-  padding:max(10px,env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+  margin:0; color:var(--ink); overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(120% 260px at 50% -40px,#dfeadf 0%,transparent 70%),
+    var(--bg);
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-left))
+          calc(28px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));
 }
-.wrap{max-width:560px;margin:0 auto}
-.banner{
-  background:#fff4d6;border:1px solid #f0d48a;color:#7a5200;
-  border-radius:14px;padding:10px 12px;font-size:.86rem;margin-bottom:10px;line-height:1.35;
-}
+.wrap{max-width:540px;margin:0 auto}
+
+/* ---------- header ---------- */
 header{
-  background:linear-gradient(145deg,#143628,#2a6b4f 60%,#3b7d5c);
-  color:#f6fffa;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.12);
+  background:linear-gradient(150deg,#123729,#215540 60%,#2f6b4f);
+  color:#f4fff9; border-radius:22px; padding:18px 18px 16px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
 }
-.eyebrow{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-h1{margin:4px 0 0;font-size:1.4rem;line-height:1.15}
-.sub{margin:8px 0 0;opacity:.92;font-size:.93rem}
-.next{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.next-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px}
-.next-card .label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-.next-card .when{font-size:.98rem;font-weight:700;margin-top:3px}
-.next-card .what{margin-top:6px}
-.tag{display:inline-block;border-radius:999px;padding:4px 8px;font-size:.72rem;font-weight:700}
-.tag.paper{background:#dbeafe;color:var(--paper)}
-.tag.commingle{background:#ffedd5;color:var(--commingle)}
-.tag.garbage{background:#e5e7eb;color:var(--garbage)}
-.tag.bulk{background:#f3e8ff;color:var(--bulk)}
-
-.legend{
-  display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 2px;font-size:.8rem;color:var(--muted)
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.82}
+h1{margin:5px 0 0;font-size:1.42rem;line-height:1.12;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:.92rem;opacity:.92;line-height:1.4}
+.next{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.next-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:14px;padding:10px 11px;min-height:74px;display:flex;flex-direction:column;gap:4px;
 }
-.legend b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;color:#fff;font-size:.7rem;margin-right:4px}
-.legend .P{background:var(--paper)}.legend .C{background:var(--commingle)}.legend .T{background:var(--garbage)}
-.legend .B{background:var(--bulk)}.legend .M{background:var(--metal)}.legend .Y{background:var(--yard)}
+.next-card .nl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;display:flex;align-items:center;gap:6px}
+.next-card .nl i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.next-card .nd{font-size:1.02rem;font-weight:750;line-height:1.1;letter-spacing:-.01em}
+.next-card .nr{font-size:.72rem;opacity:.85;margin-top:auto}
 
-.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+/* ---------- legend ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:14px 2px 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+.legend i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+
+/* ---------- sticky filters ---------- */
+.filterbar{position:sticky;top:0;z-index:20;margin:6px 0 12px;padding:6px 0 8px;
+  background:linear-gradient(180deg,var(--bg) 72%,rgba(238,242,234,0));}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 2px 2px;
+  -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);
+  mask-image:linear-gradient(90deg,#000 86%,transparent)}
 .filters::-webkit-scrollbar{display:none}
-.chip{
-  flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;
-  padding:9px 13px;font-size:.88rem;font-weight:700;color:var(--ink)
-}
-.chip.on,.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 14px;font-size:.88rem;font-weight:650;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .05s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 
-.month{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  margin:0 0 12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.05)
-}
-.month-head{padding:12px 14px;background:#f6f1e7;border-bottom:1px solid var(--line)}
-.month-head h2{margin:0;font-size:1.05rem}
-.dow-row,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
-.dow-row{padding:8px 6px 0;color:var(--muted);font-size:.72rem;font-weight:700;text-align:center}
-.grid{padding:6px;gap:4px}
-.cell{
-  min-height:58px;border-radius:12px;background:#f7f4ec;padding:5px 4px 4px;
-  position:relative;border:1px solid transparent
-}
-.cell.out{visibility:hidden}
-.cell.has{background:#fff;border-color:#e7e0d2}
-.cell.today{outline:2px solid var(--green);outline-offset:0}
-.cell .n{display:block;font-size:.78rem;font-weight:700;line-height:1}
-.marks{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
-.p{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:15px;height:15px;border-radius:4px;color:#fff;font-size:9px;font-weight:800;font-style:normal
-}
-.p.paper{background:var(--paper)}.p.commingle{background:var(--commingle)}.p.garbage{background:var(--garbage)}
-.p.bulk{background:var(--bulk)}.p.metal{background:var(--metal)}.p.yard{background:var(--yard)}
-.p.holiday{background:var(--holiday)}.p.leaf{background:var(--leaf)}
+/* ---------- month card + grid ---------- */
+.month{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:12px 12px 14px;margin:0 0 14px}
+.month-head{margin:2px 2px 10px;font-size:1.08rem;font-weight:750;letter-spacing:-.01em}
+.month-head span{color:var(--muted);font-weight:600}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{margin-bottom:6px}
+.wd span{text-align:center;font-size:.66rem;font-weight:700;letter-spacing:.02em;
+  text-transform:uppercase;color:var(--muted)}
+.cell{position:relative;aspect-ratio:1/1;min-width:0;border-radius:12px;background:#f4f1e8;
+  border:1px solid transparent;padding:6px;display:flex;flex-direction:column;align-items:flex-start;
+  font:inherit;color:inherit;text-align:left}
+.cell.out{background:transparent;border:0}
+.cell .n{font-size:.82rem;font-weight:650;line-height:1;color:var(--muted)}
+button.cell{cursor:pointer;background:#fff;border-color:#ece5d6;
+  transition:transform .06s ease, box-shadow .15s ease, border-color .15s ease}
+button.cell .n{color:var(--ink);font-weight:750}
+button.cell:hover{border-color:#cfe0d5}
+button.cell:active{transform:scale(.95)}
+.cell.today{outline:var(--ring);outline-offset:0}
+.cell.today .n{color:var(--green)}
+.dots{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:3px}
+.dot{width:8px;height:8px;border-radius:50%}
+.d-paper{background:var(--paper)}.d-commingle{background:var(--commingle)}
+.d-garbage{background:var(--garbage)}.d-bulk{background:var(--bulk)}
+.d-metal{background:var(--metal)}.d-yard{background:var(--yard)}
+.d-holiday{background:var(--holiday)}.d-leaf{background:var(--leaf)}
 
-details.cell{margin:0}
-details.cell > summary{
-  list-style:none;cursor:pointer;min-height:48px
-}
-details.cell > summary::-webkit-details-marker{display:none}
-details.cell[open]{
-  background:#eef7f1;border-color:#b7d2c3;z-index:3
-}
-.pop{
-  position:absolute;left:0;right:0;top:100%;z-index:5;
-  background:#163c2d;color:#f4fff8;border-radius:12px;padding:10px;
-  margin-top:4px;box-shadow:0 12px 24px rgba(0,0,0,.25);width:min(220px,70vw)
-}
-.cell:nth-child(7n) .pop,.cell:nth-child(7n-1) .pop{right:0;left:auto}
-.pop strong{display:block;font-size:.86rem;margin-bottom:6px}
-.pop ul{margin:0;padding-left:16px;font-size:.8rem}
-.pop .note{margin:8px 0 0;font-size:.75rem;opacity:.9}
-.pop .hint{margin:8px 0 0;font-size:.7rem;opacity:.7}
+/* filter focus: dim non-matches, ring matches */
+body.filtering button.cell.has{opacity:.24;filter:saturate(.4)}
+body.filtering button.cell.match{opacity:1;filter:none;box-shadow:0 0 0 2px rgba(24,76,57,.35)}
 
-/* filter dimming */
-body.filter-on .cell.has{opacity:.28}
-body.filter-paper .cell.t-paper,
-body.filter-commingle .cell.t-commingle,
-body.filter-garbage .cell.t-garbage,
-body.filter-bulk .cell.t-bulk,
-body.filter-metal .cell.t-metal,
-body.filter-yard .cell.t-yard{opacity:1;outline:2px solid rgba(31,77,58,.35)}
+/* ---------- quick rules ---------- */
+.tips{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:2px 14px 8px;margin:0 0 14px;box-shadow:var(--shadow)}
+.tips summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;
+  align-items:center;justify-content:space-between}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary::after{content:"＋";color:var(--muted);font-weight:700}
+.tips[open] summary::after{content:"－"}
+.tips ul{margin:0 0 6px;padding-left:18px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.tips li{margin:0 0 7px}
+.tips a{color:var(--green)}
 
-.tips{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px 10px;margin:4px 0 12px
-}
-.tips summary{cursor:pointer;font-weight:700;padding:10px 0}
-.tips ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
-.tips li{margin:0 0 6px}
-footer{text-align:center;color:var(--muted);font-size:.75rem;padding:8px 6px 18px;line-height:1.4}
+footer{text-align:center;color:var(--muted);font-size:.75rem;line-height:1.5;padding:6px 8px 10px}
 footer a{color:var(--green)}
 
-@media (min-width:520px){
-  .cell{min-height:68px}
-  .next{grid-template-columns:1fr 1fr}
+/* ---------- bottom sheet ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(16,24,19,.42);opacity:0;visibility:hidden;
+  transition:opacity .22s ease,visibility .22s ease;z-index:40}
+.backdrop.show{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(101%);
+  transition:transform .26s cubic-bezier(.22,1,.36,1);
+  background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.24);
+  padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-width:540px;margin:0 auto}
+.sheet.show{transform:translateY(0)}
+.grab{width:40px;height:5px;border-radius:999px;background:#d9d2c4;margin:2px auto 10px}
+.sheet h3{margin:0 0 2px;font-size:1.16rem;letter-spacing:-.01em}
+.sheet .sd{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+.pk{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-top:1px solid #efe9db}
+.pk:first-of-type{border-top:0}
+.pk .sw{width:12px;height:12px;border-radius:50%;margin-top:3px;flex:0 0 auto}
+.pk .pt{font-weight:700;font-size:.98rem}
+.pk .pi{color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:2px}
+.callout{background:#fff4d6;border:1px solid #f0d48a;color:#7a5200;border-radius:12px;
+  padding:10px 12px;font-size:.84rem;line-height:1.4;margin:6px 0 2px}
+.setout{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--green);
+  font-weight:700;font-size:.9rem}
+.setout i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.sheetclose{position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+
+@media (min-width:540px){
+  .cell .n{font-size:.9rem}
+  .dot{width:9px;height:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet,.backdrop{transition:none}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="banner">
-    <strong>Opened from WhatsApp?</strong> Tap the share icon → <strong>Open in Safari</strong> for the best calendar view.
-    Dates are on the page either way — scroll down.
-  </div>
-
   <header>
-    <p class="eyebrow">Cresskill · Monday recycling</p>
-    <h1>181 5th Street</h1>
-    <p class="sub">Tap any marked day. Put out before 6:00 AM. Official through Dec 2026.</p>
-
-<div class="next">
-  <div class="next-card"><div class="label">Next paper / cardboard</div><div class="when">Mon, Aug 3</div><div class="what"><span class="tag paper">Paper</span></div></div>
-  <div class="next-card"><div class="label">Next bottles &amp; cans</div><div class="when">Mon, Aug 10</div><div class="what"><span class="tag commingle">Commingle</span></div></div>
-  <div class="next-card"><div class="label">Next furniture / bulk</div><div class="when">Fri, Jul 31</div><div class="what"><span class="tag bulk">Bulk</span></div></div>
-  <div class="next-card"><div class="label">Next regular trash</div><div class="when">Fri, Jul 31</div><div class="what"><span class="tag garbage">Trash</span></div></div>
-</div>
-
+    <p class="eyebrow">Cresskill, NJ · Monday-recycling streets</p>
+    <h1>Trash &amp; Recycling</h1>
+    <p class="sub">5th St &amp; the numbered streets nearby. Tap any day to see what goes out. Curbside before 6:00 AM.</p>
+    <div class="next" id="next"></div>
   </header>
 
   <div class="legend">
-    <span><b class="P">P</b>Paper</span>
-    <span><b class="C">C</b>Bottles/cans</span>
-    <span><b class="T">T</b>Trash</span>
-    <span><b class="B">B</b>Furniture/bulk</span>
-    <span><b class="M">M</b>Metal</span>
-    <span><b class="Y">Y</b>Yard</span>
+    <span><i class="d-paper"></i>Paper</span>
+    <span><i class="d-commingle"></i>Bottles &amp; cans</span>
+    <span><i class="d-garbage"></i>Trash</span>
+    <span><i class="d-bulk"></i>Furniture/bulk</span>
+    <span><i class="d-metal"></i>Metal</span>
+    <span><i class="d-yard"></i>Yard</span>
   </div>
 
-  <div class="filters" id="filters">
-    <button type="button" class="chip on" data-f="all" aria-pressed="true">All</button>
-    <button type="button" class="chip" data-f="paper" aria-pressed="false">Paper</button>
-    <button type="button" class="chip" data-f="commingle" aria-pressed="false">Bottles</button>
-    <button type="button" class="chip" data-f="garbage" aria-pressed="false">Trash</button>
-    <button type="button" class="chip" data-f="bulk" aria-pressed="false">Bulk</button>
-    <button type="button" class="chip" data-f="metal" aria-pressed="false">Metal</button>
-    <button type="button" class="chip" data-f="yard" aria-pressed="false">Yard</button>
+  <div class="filterbar">
+    <div class="filters" id="filters" role="tablist" aria-label="Show only one pickup type">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="paper" aria-pressed="false">Paper</button>
+      <button type="button" class="chip" data-f="commingle" aria-pressed="false">Bottles</button>
+      <button type="button" class="chip" data-f="garbage" aria-pressed="false">Trash</button>
+      <button type="button" class="chip" data-f="bulk" aria-pressed="false">Bulk</button>
+      <button type="button" class="chip" data-f="metal" aria-pressed="false">Metal</button>
+      <button type="button" class="chip" data-f="yard" aria-pressed="false">Yard</button>
+    </div>
   </div>
 
   <details class="tips">
     <summary>Quick rules</summary>
     <ul>
-      <li><strong>Paper:</strong> Mondays every other week — bundles or paper bags, no plastic bags.</li>
-      <li><strong>Bottles &amp; cans:</strong> Mondays the other weeks — #1/#2/#5 only, rinsed, in barrels.</li>
-      <li><strong>Trash:</strong> every Tuesday.</li>
-      <li><strong>Furniture / bulk:</strong> every Friday with trash.</li>
-      <li><strong>Appliances / metal:</strong> first Friday — call DPW first: <a href="tel:2015672184">201-567-2184</a>.</li>
-      <li><strong>Yard:</strong> Wednesdays through Oct 28.</li>
+      <li><strong>Paper &amp; cardboard:</strong> Mondays, every other week. Bundles or paper bags — no plastic bags.</li>
+      <li><strong>Bottles &amp; cans:</strong> Mondays, the other weeks. Plastics #1/#2/#5, rinsed, in barrels.</li>
+      <li><strong>Trash:</strong> every Tuesday and Friday.</li>
+      <li><strong>Furniture / bulk:</strong> every Friday with trash. Not accepted at the recycling center.</li>
+      <li><strong>Metal / appliances:</strong> first Friday of the month — call DPW first: <a href="tel:2015672184">201-567-2184</a>.</li>
+      <li><strong>Yard waste:</strong> Wednesdays through Oct 28.</li>
     </ul>
   </details>
 
+  <div id="cal">
 <section class="month" id="m-2026-07">
-<div class="month-head"><h2>July 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">July <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">1</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">2</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">3</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">4</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">5</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">6</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">7</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">8</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">9</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">10</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">11</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">12</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">13</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">14</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">15</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">16</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">17</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">18</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">19</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">20</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">21</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">22</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">23</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">24</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">25</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">26</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">27</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">28</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">29</span><span class="marks"></span></div>
-<div class="cell today" data-types=""><span class="n">30</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-07-31"><summary><span class="n">31</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Jul 31</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell" data-date="2026-07-01"><span class="n">1</span></div>
+<div class="cell" data-date="2026-07-02"><span class="n">2</span></div>
+<div class="cell" data-date="2026-07-03"><span class="n">3</span></div>
+<div class="cell" data-date="2026-07-04"><span class="n">4</span></div>
+<div class="cell" data-date="2026-07-05"><span class="n">5</span></div>
+<div class="cell" data-date="2026-07-06"><span class="n">6</span></div>
+<div class="cell" data-date="2026-07-07"><span class="n">7</span></div>
+<div class="cell" data-date="2026-07-08"><span class="n">8</span></div>
+<div class="cell" data-date="2026-07-09"><span class="n">9</span></div>
+<div class="cell" data-date="2026-07-10"><span class="n">10</span></div>
+<div class="cell" data-date="2026-07-11"><span class="n">11</span></div>
+<div class="cell" data-date="2026-07-12"><span class="n">12</span></div>
+<div class="cell" data-date="2026-07-13"><span class="n">13</span></div>
+<div class="cell" data-date="2026-07-14"><span class="n">14</span></div>
+<div class="cell" data-date="2026-07-15"><span class="n">15</span></div>
+<div class="cell" data-date="2026-07-16"><span class="n">16</span></div>
+<div class="cell" data-date="2026-07-17"><span class="n">17</span></div>
+<div class="cell" data-date="2026-07-18"><span class="n">18</span></div>
+<div class="cell" data-date="2026-07-19"><span class="n">19</span></div>
+<div class="cell" data-date="2026-07-20"><span class="n">20</span></div>
+<div class="cell" data-date="2026-07-21"><span class="n">21</span></div>
+<div class="cell" data-date="2026-07-22"><span class="n">22</span></div>
+<div class="cell" data-date="2026-07-23"><span class="n">23</span></div>
+<div class="cell" data-date="2026-07-24"><span class="n">24</span></div>
+<div class="cell" data-date="2026-07-25"><span class="n">25</span></div>
+<div class="cell" data-date="2026-07-26"><span class="n">26</span></div>
+<div class="cell" data-date="2026-07-27"><span class="n">27</span></div>
+<div class="cell" data-date="2026-07-28"><span class="n">28</span></div>
+<div class="cell" data-date="2026-07-29"><span class="n">29</span></div>
+<div class="cell" data-date="2026-07-30"><span class="n">30</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-07-31" aria-label="Friday, July 31: Trash, Bulk"><span class="n">31</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell out" aria-hidden="true"></div>
 </div></section>
 <section class="month" id="m-2026-08">
-<div class="month-head"><h2>August 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">August <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out today" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">1</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">2</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-08-03"><summary><span class="n">3</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Aug 3</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-08-04"><summary><span class="n">4</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Aug 4</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-08-05"><summary><span class="n">5</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Aug 5</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">6</span><span class="marks"></span></div>
-<details class="cell has t-metal t-garbage t-bulk" data-types="metal garbage bulk" data-date="2026-08-07"><summary><span class="n">7</span><span class="marks"><i class="p metal">M</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Aug 7</strong><ul><li class="metal">Metal / appliances</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">8</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">9</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-08-10"><summary><span class="n">10</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Aug 10</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-08-11"><summary><span class="n">11</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Aug 11</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-08-12"><summary><span class="n">12</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Aug 12</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">13</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-08-14"><summary><span class="n">14</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Aug 14</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">15</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">16</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-08-17"><summary><span class="n">17</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Aug 17</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-08-18"><summary><span class="n">18</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Aug 18</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-08-19"><summary><span class="n">19</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Aug 19</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">20</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-08-21"><summary><span class="n">21</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Aug 21</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">22</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">23</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-08-24"><summary><span class="n">24</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Aug 24</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-08-25"><summary><span class="n">25</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Aug 25</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-08-26"><summary><span class="n">26</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Aug 26</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">27</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-08-28"><summary><span class="n">28</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Aug 28</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">29</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">30</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-08-31"><summary><span class="n">31</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Aug 31</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell" data-date="2026-08-01"><span class="n">1</span></div>
+<div class="cell" data-date="2026-08-02"><span class="n">2</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-08-03" aria-label="Monday, August 3: Paper"><span class="n">3</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-08-04" aria-label="Tuesday, August 4: Trash"><span class="n">4</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-08-05" aria-label="Wednesday, August 5: Yard"><span class="n">5</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-08-06"><span class="n">6</span></div>
+<button type="button" class="cell has t-garbage t-bulk t-metal" data-date="2026-08-07" aria-label="Friday, August 7: Trash, Bulk, Metal"><span class="n">7</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-metal"></i></span></button>
+<div class="cell" data-date="2026-08-08"><span class="n">8</span></div>
+<div class="cell" data-date="2026-08-09"><span class="n">9</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-08-10" aria-label="Monday, August 10: Bottles"><span class="n">10</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-08-11" aria-label="Tuesday, August 11: Trash"><span class="n">11</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-08-12" aria-label="Wednesday, August 12: Yard"><span class="n">12</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-08-13"><span class="n">13</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-08-14" aria-label="Friday, August 14: Trash, Bulk"><span class="n">14</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-08-15"><span class="n">15</span></div>
+<div class="cell" data-date="2026-08-16"><span class="n">16</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-08-17" aria-label="Monday, August 17: Paper"><span class="n">17</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-08-18" aria-label="Tuesday, August 18: Trash"><span class="n">18</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-08-19" aria-label="Wednesday, August 19: Yard"><span class="n">19</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-08-20"><span class="n">20</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-08-21" aria-label="Friday, August 21: Trash, Bulk"><span class="n">21</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-08-22"><span class="n">22</span></div>
+<div class="cell" data-date="2026-08-23"><span class="n">23</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-08-24" aria-label="Monday, August 24: Bottles"><span class="n">24</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-08-25" aria-label="Tuesday, August 25: Trash"><span class="n">25</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-08-26" aria-label="Wednesday, August 26: Yard"><span class="n">26</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-08-27"><span class="n">27</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-08-28" aria-label="Friday, August 28: Trash, Bulk"><span class="n">28</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-08-29"><span class="n">29</span></div>
+<div class="cell" data-date="2026-08-30"><span class="n">30</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-08-31" aria-label="Monday, August 31: Paper"><span class="n">31</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
 </div></section>
 <section class="month" id="m-2026-09">
-<div class="month-head"><h2>September 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">September <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-09-01"><summary><span class="n">1</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Sep 1</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-09-02"><summary><span class="n">2</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Sep 2</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">3</span><span class="marks"></span></div>
-<details class="cell has t-metal t-garbage t-bulk" data-types="metal garbage bulk" data-date="2026-09-04"><summary><span class="n">4</span><span class="marks"><i class="p metal">M</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Sep 4</strong><ul><li class="metal">Metal / appliances</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">5</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">6</span><span class="marks"></span></div>
-<details class="cell has t-holiday" data-types="holiday" data-date="2026-09-07"><summary><span class="n">7</span><span class="marks"><i class="p holiday">H</i></span></summary><div class="pop"><strong>Monday, Sep 7</strong><ul><li class="holiday">Holiday</li></ul><p class="note">Labor Day — no Monday recycling. Commingle moves to Tue Sep 8.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-commingle t-garbage" data-types="commingle garbage" data-date="2026-09-08"><summary><span class="n">8</span><span class="marks"><i class="p commingle">C</i><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Sep 8</strong><ul><li class="commingle">Bottles & cans</li><li class="garbage">Trash</li></ul><p class="note">Commingle makeup from Labor Day + regular trash.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-09-09"><summary><span class="n">9</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Sep 9</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">10</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-09-11"><summary><span class="n">11</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Sep 11</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">12</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">13</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-09-14"><summary><span class="n">14</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Sep 14</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-09-15"><summary><span class="n">15</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Sep 15</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-09-16"><summary><span class="n">16</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Sep 16</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">17</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-09-18"><summary><span class="n">18</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Sep 18</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">19</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">20</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-09-21"><summary><span class="n">21</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Sep 21</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-09-22"><summary><span class="n">22</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Sep 22</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-09-23"><summary><span class="n">23</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Sep 23</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">24</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-09-25"><summary><span class="n">25</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Sep 25</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">26</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">27</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-09-28"><summary><span class="n">28</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Sep 28</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-09-29"><summary><span class="n">29</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Sep 29</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-09-30"><summary><span class="n">30</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Sep 30</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<button type="button" class="cell has t-garbage" data-date="2026-09-01" aria-label="Tuesday, September 1: Trash"><span class="n">1</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-09-02" aria-label="Wednesday, September 2: Yard"><span class="n">2</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-09-03"><span class="n">3</span></div>
+<button type="button" class="cell has t-garbage t-bulk t-metal" data-date="2026-09-04" aria-label="Friday, September 4: Trash, Bulk, Metal"><span class="n">4</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-metal"></i></span></button>
+<div class="cell" data-date="2026-09-05"><span class="n">5</span></div>
+<div class="cell" data-date="2026-09-06"><span class="n">6</span></div>
+<button type="button" class="cell has t-holiday" data-date="2026-09-07" aria-label="Monday, September 7: Holiday"><span class="n">7</span><span class="dots"><i class="dot d-holiday"></i></span></button>
+<button type="button" class="cell has t-commingle t-garbage" data-date="2026-09-08" aria-label="Tuesday, September 8: Bottles, Trash"><span class="n">8</span><span class="dots"><i class="dot d-commingle"></i><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-09-09" aria-label="Wednesday, September 9: Yard"><span class="n">9</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-09-10"><span class="n">10</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-09-11" aria-label="Friday, September 11: Trash, Bulk"><span class="n">11</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-09-12"><span class="n">12</span></div>
+<div class="cell" data-date="2026-09-13"><span class="n">13</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-09-14" aria-label="Monday, September 14: Paper"><span class="n">14</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-09-15" aria-label="Tuesday, September 15: Trash"><span class="n">15</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-09-16" aria-label="Wednesday, September 16: Yard"><span class="n">16</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-09-17"><span class="n">17</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-09-18" aria-label="Friday, September 18: Trash, Bulk"><span class="n">18</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-09-19"><span class="n">19</span></div>
+<div class="cell" data-date="2026-09-20"><span class="n">20</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-09-21" aria-label="Monday, September 21: Bottles"><span class="n">21</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-09-22" aria-label="Tuesday, September 22: Trash"><span class="n">22</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-09-23" aria-label="Wednesday, September 23: Yard"><span class="n">23</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-09-24"><span class="n">24</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-09-25" aria-label="Friday, September 25: Trash, Bulk"><span class="n">25</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-09-26"><span class="n">26</span></div>
+<div class="cell" data-date="2026-09-27"><span class="n">27</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-09-28" aria-label="Monday, September 28: Paper"><span class="n">28</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-09-29" aria-label="Tuesday, September 29: Trash"><span class="n">29</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-09-30" aria-label="Wednesday, September 30: Yard"><span class="n">30</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
 </div></section>
 <section class="month" id="m-2026-10">
-<div class="month-head"><h2>October 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">October <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">1</span><span class="marks"></span></div>
-<details class="cell has t-metal t-garbage t-bulk" data-types="metal garbage bulk" data-date="2026-10-02"><summary><span class="n">2</span><span class="marks"><i class="p metal">M</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Oct 2</strong><ul><li class="metal">Metal / appliances</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">3</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">4</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-10-05"><summary><span class="n">5</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Oct 5</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-10-06"><summary><span class="n">6</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Oct 6</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-10-07"><summary><span class="n">7</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Oct 7</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">8</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-10-09"><summary><span class="n">9</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Oct 9</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">10</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">11</span><span class="marks"></span></div>
-<details class="cell has t-holiday t-paper" data-types="holiday paper" data-date="2026-10-12"><summary><span class="n">12</span><span class="marks"><i class="p holiday">H</i><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Oct 12</strong><ul><li class="holiday">Holiday</li><li class="paper">Paper / cardboard</li></ul><p class="note">Columbus Day — center closed; paper still listed for pickup.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-10-13"><summary><span class="n">13</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Oct 13</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard t-leaf" data-types="yard leaf" data-date="2026-10-14"><summary><span class="n">14</span><span class="marks"><i class="p yard">Y</i><i class="p leaf">L</i></span></summary><div class="pop"><strong>Wednesday, Oct 14</strong><ul><li class="yard">Yard waste</li><li class="leaf">Leaf collection</li></ul><p class="note">Leaf collection begins.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">15</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-10-16"><summary><span class="n">16</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Oct 16</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">17</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">18</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-10-19"><summary><span class="n">19</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Oct 19</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-10-20"><summary><span class="n">20</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Oct 20</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-10-21"><summary><span class="n">21</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Oct 21</strong><ul><li class="yard">Yard waste</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">22</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-10-23"><summary><span class="n">23</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Oct 23</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">24</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">25</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-10-26"><summary><span class="n">26</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Oct 26</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-10-27"><summary><span class="n">27</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Oct 27</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-yard" data-types="yard" data-date="2026-10-28"><summary><span class="n">28</span><span class="marks"><i class="p yard">Y</i></span></summary><div class="pop"><strong>Wednesday, Oct 28</strong><ul><li class="yard">Yard waste</li></ul><p class="note">Last grass & garden debris pickup.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">29</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-10-30"><summary><span class="n">30</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Oct 30</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">31</span><span class="marks"></span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell" data-date="2026-10-01"><span class="n">1</span></div>
+<button type="button" class="cell has t-garbage t-bulk t-metal" data-date="2026-10-02" aria-label="Friday, October 2: Trash, Bulk, Metal"><span class="n">2</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-metal"></i></span></button>
+<div class="cell" data-date="2026-10-03"><span class="n">3</span></div>
+<div class="cell" data-date="2026-10-04"><span class="n">4</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-10-05" aria-label="Monday, October 5: Bottles"><span class="n">5</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-10-06" aria-label="Tuesday, October 6: Trash"><span class="n">6</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-10-07" aria-label="Wednesday, October 7: Yard"><span class="n">7</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-10-08"><span class="n">8</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-10-09" aria-label="Friday, October 9: Trash, Bulk"><span class="n">9</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-10-10"><span class="n">10</span></div>
+<div class="cell" data-date="2026-10-11"><span class="n">11</span></div>
+<button type="button" class="cell has t-paper t-holiday" data-date="2026-10-12" aria-label="Monday, October 12: Paper, Holiday"><span class="n">12</span><span class="dots"><i class="dot d-paper"></i><i class="dot d-holiday"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-10-13" aria-label="Tuesday, October 13: Trash"><span class="n">13</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard t-leaf" data-date="2026-10-14" aria-label="Wednesday, October 14: Yard, Leaves"><span class="n">14</span><span class="dots"><i class="dot d-yard"></i><i class="dot d-leaf"></i></span></button>
+<div class="cell" data-date="2026-10-15"><span class="n">15</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-10-16" aria-label="Friday, October 16: Trash, Bulk"><span class="n">16</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-10-17"><span class="n">17</span></div>
+<div class="cell" data-date="2026-10-18"><span class="n">18</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-10-19" aria-label="Monday, October 19: Bottles"><span class="n">19</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-10-20" aria-label="Tuesday, October 20: Trash"><span class="n">20</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-10-21" aria-label="Wednesday, October 21: Yard"><span class="n">21</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-10-22"><span class="n">22</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-10-23" aria-label="Friday, October 23: Trash, Bulk"><span class="n">23</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-10-24"><span class="n">24</span></div>
+<div class="cell" data-date="2026-10-25"><span class="n">25</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-10-26" aria-label="Monday, October 26: Paper"><span class="n">26</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-10-27" aria-label="Tuesday, October 27: Trash"><span class="n">27</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-yard" data-date="2026-10-28" aria-label="Wednesday, October 28: Yard"><span class="n">28</span><span class="dots"><i class="dot d-yard"></i></span></button>
+<div class="cell" data-date="2026-10-29"><span class="n">29</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-10-30" aria-label="Friday, October 30: Trash, Bulk"><span class="n">30</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-10-31"><span class="n">31</span></div>
 </div></section>
 <section class="month" id="m-2026-11">
-<div class="month-head"><h2>November 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">November <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell" data-types=""><span class="n">1</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-11-02"><summary><span class="n">2</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Nov 2</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-11-03"><summary><span class="n">3</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Nov 3</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">4</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">5</span><span class="marks"></span></div>
-<details class="cell has t-metal t-garbage t-bulk" data-types="metal garbage bulk" data-date="2026-11-06"><summary><span class="n">6</span><span class="marks"><i class="p metal">M</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Nov 6</strong><ul><li class="metal">Metal / appliances</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">7</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">8</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-11-09"><summary><span class="n">9</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Nov 9</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-11-10"><summary><span class="n">10</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Nov 10</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-holiday" data-types="holiday" data-date="2026-11-11"><summary><span class="n">11</span><span class="marks"><i class="p holiday">H</i></span></summary><div class="pop"><strong>Wednesday, Nov 11</strong><ul><li class="holiday">Holiday</li></ul><p class="note">Veterans Day — recycling center closed.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">12</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-11-13"><summary><span class="n">13</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Nov 13</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">14</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">15</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-11-16"><summary><span class="n">16</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Nov 16</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-11-17"><summary><span class="n">17</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Nov 17</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">18</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">19</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-11-20"><summary><span class="n">20</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Nov 20</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">21</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">22</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-11-23"><summary><span class="n">23</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Nov 23</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-11-24"><summary><span class="n">24</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Nov 24</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">25</span><span class="marks"></span></div>
-<details class="cell has t-holiday" data-types="holiday" data-date="2026-11-26"><summary><span class="n">26</span><span class="marks"><i class="p holiday">H</i></span></summary><div class="pop"><strong>Thursday, Nov 26</strong><ul><li class="holiday">Holiday</li></ul><p class="note">Thanksgiving.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-holiday t-garbage t-bulk" data-types="holiday garbage bulk" data-date="2026-11-27"><summary><span class="n">27</span><span class="marks"><i class="p holiday">H</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Nov 27</strong><ul><li class="holiday">Holiday</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="note">Day after Thanksgiving — center closed; bulk/trash still listed.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">28</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">29</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-11-30"><summary><span class="n">30</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Nov 30</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
+<div class="cell" data-date="2026-11-01"><span class="n">1</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-11-02" aria-label="Monday, November 2: Bottles"><span class="n">2</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-11-03" aria-label="Tuesday, November 3: Trash"><span class="n">3</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-11-04"><span class="n">4</span></div>
+<div class="cell" data-date="2026-11-05"><span class="n">5</span></div>
+<button type="button" class="cell has t-garbage t-bulk t-metal" data-date="2026-11-06" aria-label="Friday, November 6: Trash, Bulk, Metal"><span class="n">6</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-metal"></i></span></button>
+<div class="cell" data-date="2026-11-07"><span class="n">7</span></div>
+<div class="cell" data-date="2026-11-08"><span class="n">8</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-11-09" aria-label="Monday, November 9: Paper"><span class="n">9</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-11-10" aria-label="Tuesday, November 10: Trash"><span class="n">10</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<button type="button" class="cell has t-holiday" data-date="2026-11-11" aria-label="Wednesday, November 11: Holiday"><span class="n">11</span><span class="dots"><i class="dot d-holiday"></i></span></button>
+<div class="cell" data-date="2026-11-12"><span class="n">12</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-11-13" aria-label="Friday, November 13: Trash, Bulk"><span class="n">13</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-11-14"><span class="n">14</span></div>
+<div class="cell" data-date="2026-11-15"><span class="n">15</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-11-16" aria-label="Monday, November 16: Bottles"><span class="n">16</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-11-17" aria-label="Tuesday, November 17: Trash"><span class="n">17</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-11-18"><span class="n">18</span></div>
+<div class="cell" data-date="2026-11-19"><span class="n">19</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-11-20" aria-label="Friday, November 20: Trash, Bulk"><span class="n">20</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-11-21"><span class="n">21</span></div>
+<div class="cell" data-date="2026-11-22"><span class="n">22</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-11-23" aria-label="Monday, November 23: Paper"><span class="n">23</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-11-24" aria-label="Tuesday, November 24: Trash"><span class="n">24</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-11-25"><span class="n">25</span></div>
+<button type="button" class="cell has t-holiday" data-date="2026-11-26" aria-label="Thursday, November 26: Holiday"><span class="n">26</span><span class="dots"><i class="dot d-holiday"></i></span></button>
+<button type="button" class="cell has t-garbage t-bulk t-holiday" data-date="2026-11-27" aria-label="Friday, November 27: Trash, Bulk, Holiday"><span class="n">27</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-holiday"></i></span></button>
+<div class="cell" data-date="2026-11-28"><span class="n">28</span></div>
+<div class="cell" data-date="2026-11-29"><span class="n">29</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-11-30" aria-label="Monday, November 30: Bottles"><span class="n">30</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
 </div></section>
 <section class="month" id="m-2026-12">
-<div class="month-head"><h2>December 2026</h2></div>
-<div class="dow-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<h2 class="month-head">December <span>2026</span></h2>
+<div class="wd"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="grid">
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-12-01"><summary><span class="n">1</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Dec 1</strong><ul><li class="garbage">Trash</li></ul><p class="note">Leaf collection deadline week of Dec 1.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">2</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">3</span><span class="marks"></span></div>
-<details class="cell has t-metal t-garbage t-bulk" data-types="metal garbage bulk" data-date="2026-12-04"><summary><span class="n">4</span><span class="marks"><i class="p metal">M</i><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Dec 4</strong><ul><li class="metal">Metal / appliances</li><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">5</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">6</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-12-07"><summary><span class="n">7</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Dec 7</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-12-08"><summary><span class="n">8</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Dec 8</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">9</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">10</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-12-11"><summary><span class="n">11</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Dec 11</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">12</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">13</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-12-14"><summary><span class="n">14</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Dec 14</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-12-15"><summary><span class="n">15</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Dec 15</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">16</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">17</span><span class="marks"></span></div>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-12-18"><summary><span class="n">18</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Friday, Dec 18</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">19</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">20</span><span class="marks"></span></div>
-<details class="cell has t-paper" data-types="paper" data-date="2026-12-21"><summary><span class="n">21</span><span class="marks"><i class="p paper">P</i></span></summary><div class="pop"><strong>Monday, Dec 21</strong><ul><li class="paper">Paper / cardboard</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-12-22"><summary><span class="n">22</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Dec 22</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">23</span><span class="marks"></span></div>
-<details class="cell has t-holiday" data-types="holiday" data-date="2026-12-24"><summary><span class="n">24</span><span class="marks"><i class="p holiday">H</i></span></summary><div class="pop"><strong>Thursday, Dec 24</strong><ul><li class="holiday">Holiday</li></ul><p class="note">Christmas Eve — recycling center closed.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-holiday" data-types="holiday" data-date="2026-12-25"><summary><span class="n">25</span><span class="marks"><i class="p holiday">H</i></span></summary><div class="pop"><strong>Friday, Dec 25</strong><ul><li class="holiday">Holiday</li></ul><p class="note">Christmas — bulk/trash moved to Sat Dec 26.</p><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage t-bulk" data-types="garbage bulk" data-date="2026-12-26"><summary><span class="n">26</span><span class="marks"><i class="p garbage">T</i><i class="p bulk">B</i></span></summary><div class="pop"><strong>Saturday, Dec 26</strong><ul><li class="garbage">Trash</li><li class="bulk">Furniture / bulk</li></ul><p class="note">Makeup for Christmas Friday pickup.</p><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">27</span><span class="marks"></span></div>
-<details class="cell has t-commingle" data-types="commingle" data-date="2026-12-28"><summary><span class="n">28</span><span class="marks"><i class="p commingle">C</i></span></summary><div class="pop"><strong>Monday, Dec 28</strong><ul><li class="commingle">Bottles & cans</li></ul><p class="hint">Tap day again to close</p></div></details>
-<details class="cell has t-garbage" data-types="garbage" data-date="2026-12-29"><summary><span class="n">29</span><span class="marks"><i class="p garbage">T</i></span></summary><div class="pop"><strong>Tuesday, Dec 29</strong><ul><li class="garbage">Trash</li></ul><p class="hint">Tap day again to close</p></div></details>
-<div class="cell" data-types=""><span class="n">30</span><span class="marks"></span></div>
-<div class="cell" data-types=""><span class="n">31</span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
-<div class="cell out" data-types=""><span class="n"></span><span class="marks"></span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
+<button type="button" class="cell has t-garbage" data-date="2026-12-01" aria-label="Tuesday, December 1: Trash"><span class="n">1</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-12-02"><span class="n">2</span></div>
+<div class="cell" data-date="2026-12-03"><span class="n">3</span></div>
+<button type="button" class="cell has t-garbage t-bulk t-metal" data-date="2026-12-04" aria-label="Friday, December 4: Trash, Bulk, Metal"><span class="n">4</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i><i class="dot d-metal"></i></span></button>
+<div class="cell" data-date="2026-12-05"><span class="n">5</span></div>
+<div class="cell" data-date="2026-12-06"><span class="n">6</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-12-07" aria-label="Monday, December 7: Paper"><span class="n">7</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-12-08" aria-label="Tuesday, December 8: Trash"><span class="n">8</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-12-09"><span class="n">9</span></div>
+<div class="cell" data-date="2026-12-10"><span class="n">10</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-12-11" aria-label="Friday, December 11: Trash, Bulk"><span class="n">11</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-12-12"><span class="n">12</span></div>
+<div class="cell" data-date="2026-12-13"><span class="n">13</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-12-14" aria-label="Monday, December 14: Bottles"><span class="n">14</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-12-15" aria-label="Tuesday, December 15: Trash"><span class="n">15</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-12-16"><span class="n">16</span></div>
+<div class="cell" data-date="2026-12-17"><span class="n">17</span></div>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-12-18" aria-label="Friday, December 18: Trash, Bulk"><span class="n">18</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-12-19"><span class="n">19</span></div>
+<div class="cell" data-date="2026-12-20"><span class="n">20</span></div>
+<button type="button" class="cell has t-paper" data-date="2026-12-21" aria-label="Monday, December 21: Paper"><span class="n">21</span><span class="dots"><i class="dot d-paper"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-12-22" aria-label="Tuesday, December 22: Trash"><span class="n">22</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-12-23"><span class="n">23</span></div>
+<button type="button" class="cell has t-holiday" data-date="2026-12-24" aria-label="Thursday, December 24: Holiday"><span class="n">24</span><span class="dots"><i class="dot d-holiday"></i></span></button>
+<button type="button" class="cell has t-holiday" data-date="2026-12-25" aria-label="Friday, December 25: Holiday"><span class="n">25</span><span class="dots"><i class="dot d-holiday"></i></span></button>
+<button type="button" class="cell has t-garbage t-bulk" data-date="2026-12-26" aria-label="Saturday, December 26: Trash, Bulk"><span class="n">26</span><span class="dots"><i class="dot d-garbage"></i><i class="dot d-bulk"></i></span></button>
+<div class="cell" data-date="2026-12-27"><span class="n">27</span></div>
+<button type="button" class="cell has t-commingle" data-date="2026-12-28" aria-label="Monday, December 28: Bottles"><span class="n">28</span><span class="dots"><i class="dot d-commingle"></i></span></button>
+<button type="button" class="cell has t-garbage" data-date="2026-12-29" aria-label="Tuesday, December 29: Trash"><span class="n">29</span><span class="dots"><i class="dot d-garbage"></i></span></button>
+<div class="cell" data-date="2026-12-30"><span class="n">30</span></div>
+<div class="cell" data-date="2026-12-31"><span class="n">31</span></div>
+<div class="cell out" aria-hidden="true"></div>
+<div class="cell out" aria-hidden="true"></div>
 </div></section>
+  </div>
 
   <footer>
-    Borough of Cresskill 2026 DPW calendar · Fifth Street = Monday recycling<br>
-    Interstate Waste <a href="tel:18663425497">1-866-DIAL-IWS</a> · DPW <a href="tel:2015672184">201-567-2184</a>
+    From the Borough of Cresskill 2026 DPW calendar (Monday-recycling streets).<br>
+    Interstate Waste <a href="tel:18663425497">1-866-DIAL-IWS</a> · DPW <a href="tel:2015672184">201-567-2184</a><br>
+    A neighbor-made helper — confirm at cresskillboro.com. New calendar needed for 2027.
   </footer>
 </div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <button type="button" class="sheetclose" id="sheetclose" aria-label="Close">✕</button>
+  <h3 id="sheet-title"></h3>
+  <p class="sd" id="sheet-sub"></p>
+  <div id="sheet-body"></div>
+</div>
+
 <script>
 (function(){
-  // Filters only — calendar dates are already in the HTML for WhatsApp/WebViews.
-  var filters = document.getElementById('filters');
-  if (!filters) return;
-  filters.addEventListener('click', function(e){
-    var btn = e.target.closest('[data-f]');
-    if (!btn) return;
-    var f = btn.getAttribute('data-f');
-    filters.querySelectorAll('.chip').forEach(function(b){
-      var on = b === btn;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.body.className = document.body.className.replace(/filter-\w+/g, '').trim();
-    if (f !== 'all') {
-      document.body.classList.add('filter-on');
-      document.body.classList.add('filter-' + f);
+  "use strict";
+  var EVENTS = [{"date": "2026-07-31", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-08-03", "types": ["paper"], "note": ""}, {"date": "2026-08-04", "types": ["garbage"], "note": ""}, {"date": "2026-08-05", "types": ["yard"], "note": ""}, {"date": "2026-08-07", "types": ["garbage", "bulk", "metal"], "note": ""}, {"date": "2026-08-10", "types": ["commingle"], "note": ""}, {"date": "2026-08-11", "types": ["garbage"], "note": ""}, {"date": "2026-08-12", "types": ["yard"], "note": ""}, {"date": "2026-08-14", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-08-17", "types": ["paper"], "note": ""}, {"date": "2026-08-18", "types": ["garbage"], "note": ""}, {"date": "2026-08-19", "types": ["yard"], "note": ""}, {"date": "2026-08-21", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-08-24", "types": ["commingle"], "note": ""}, {"date": "2026-08-25", "types": ["garbage"], "note": ""}, {"date": "2026-08-26", "types": ["yard"], "note": ""}, {"date": "2026-08-28", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-08-31", "types": ["paper"], "note": ""}, {"date": "2026-09-01", "types": ["garbage"], "note": ""}, {"date": "2026-09-02", "types": ["yard"], "note": ""}, {"date": "2026-09-04", "types": ["garbage", "bulk", "metal"], "note": ""}, {"date": "2026-09-07", "types": ["holiday"], "note": "Labor Day — no Monday recycling. Bottles & cans move to Tue Sep 8."}, {"date": "2026-09-08", "types": ["commingle", "garbage"], "note": "Bottles & cans makeup from Labor Day + regular trash."}, {"date": "2026-09-09", "types": ["yard"], "note": ""}, {"date": "2026-09-11", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-09-14", "types": ["paper"], "note": ""}, {"date": "2026-09-15", "types": ["garbage"], "note": ""}, {"date": "2026-09-16", "types": ["yard"], "note": ""}, {"date": "2026-09-18", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-09-21", "types": ["commingle"], "note": ""}, {"date": "2026-09-22", "types": ["garbage"], "note": ""}, {"date": "2026-09-23", "types": ["yard"], "note": ""}, {"date": "2026-09-25", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-09-28", "types": ["paper"], "note": ""}, {"date": "2026-09-29", "types": ["garbage"], "note": ""}, {"date": "2026-09-30", "types": ["yard"], "note": ""}, {"date": "2026-10-02", "types": ["garbage", "bulk", "metal"], "note": ""}, {"date": "2026-10-05", "types": ["commingle"], "note": ""}, {"date": "2026-10-06", "types": ["garbage"], "note": ""}, {"date": "2026-10-07", "types": ["yard"], "note": ""}, {"date": "2026-10-09", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-10-12", "types": ["paper", "holiday"], "note": "Columbus Day — recycling center closed; paper still on the calendar for pickup."}, {"date": "2026-10-13", "types": ["garbage"], "note": ""}, {"date": "2026-10-14", "types": ["yard", "leaf"], "note": "Leaf collection begins."}, {"date": "2026-10-16", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-10-19", "types": ["commingle"], "note": ""}, {"date": "2026-10-20", "types": ["garbage"], "note": ""}, {"date": "2026-10-21", "types": ["yard"], "note": ""}, {"date": "2026-10-23", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-10-26", "types": ["paper"], "note": ""}, {"date": "2026-10-27", "types": ["garbage"], "note": ""}, {"date": "2026-10-28", "types": ["yard"], "note": "Last grass & garden debris pickup of the season."}, {"date": "2026-10-30", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-11-02", "types": ["commingle"], "note": ""}, {"date": "2026-11-03", "types": ["garbage"], "note": ""}, {"date": "2026-11-06", "types": ["garbage", "bulk", "metal"], "note": ""}, {"date": "2026-11-09", "types": ["paper"], "note": ""}, {"date": "2026-11-10", "types": ["garbage"], "note": ""}, {"date": "2026-11-11", "types": ["holiday"], "note": "Veterans Day — recycling center closed."}, {"date": "2026-11-13", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-11-16", "types": ["commingle"], "note": ""}, {"date": "2026-11-17", "types": ["garbage"], "note": ""}, {"date": "2026-11-20", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-11-23", "types": ["paper"], "note": ""}, {"date": "2026-11-24", "types": ["garbage"], "note": ""}, {"date": "2026-11-26", "types": ["holiday"], "note": "Thanksgiving — recycling center closed."}, {"date": "2026-11-27", "types": ["garbage", "bulk", "holiday"], "note": "Day after Thanksgiving — center closed; bulk & trash still on the calendar."}, {"date": "2026-11-30", "types": ["commingle"], "note": ""}, {"date": "2026-12-01", "types": ["garbage"], "note": "Leaf collection deadline is the week of Dec 1."}, {"date": "2026-12-04", "types": ["garbage", "bulk", "metal"], "note": ""}, {"date": "2026-12-07", "types": ["paper"], "note": ""}, {"date": "2026-12-08", "types": ["garbage"], "note": ""}, {"date": "2026-12-11", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-12-14", "types": ["commingle"], "note": ""}, {"date": "2026-12-15", "types": ["garbage"], "note": ""}, {"date": "2026-12-18", "types": ["garbage", "bulk"], "note": ""}, {"date": "2026-12-21", "types": ["paper"], "note": ""}, {"date": "2026-12-22", "types": ["garbage"], "note": ""}, {"date": "2026-12-24", "types": ["holiday"], "note": "Christmas Eve — recycling center closed."}, {"date": "2026-12-25", "types": ["holiday"], "note": "Christmas — no Friday bulk & trash. Moved to Sat Dec 26."}, {"date": "2026-12-26", "types": ["garbage", "bulk"], "note": "Makeup for the Christmas Friday pickup."}, {"date": "2026-12-28", "types": ["commingle"], "note": ""}, {"date": "2026-12-29", "types": ["garbage"], "note": ""}];
+  var TYPE = {
+    paper:{l:"Paper & cardboard",i:"Tie in bundles or use paper bags. No plastic bags.",c:"var(--paper)"},
+    commingle:{l:"Bottles & cans",i:"Glass, cans, plastics #1/#2/#5. Rinse. In barrels, no bags.",c:"var(--commingle)"},
+    garbage:{l:"Regular trash",i:"Household garbage at the curb.",c:"var(--garbage)"},
+    bulk:{l:"Furniture & bulk",i:"Large items / furniture at the curb (rugs cut to 4 ft).",c:"var(--bulk)"},
+    metal:{l:"Metal & appliances",i:"Washers, dryers, fridges (doors off). Call DPW first: 201-567-2184.",c:"var(--metal)"},
+    yard:{l:"Yard waste",i:"Grass & branches. Barrels \u226430 gal, branches <4 ft tied. No bags.",c:"var(--yard)"},
+    holiday:{l:"Holiday",i:"Recycling center closed \u2014 see note for pickup changes.",c:"var(--holiday)"},
+    leaf:{l:"Leaf collection",i:"Loose leaves at the curb. No branches or rocks; don\u2019t block with cars.",c:"var(--leaf)"}
+  };
+  var byDate = {};
+  EVENTS.forEach(function(e){ byDate[e.date] = e; });
+
+  function parse(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function todayISO(){
+    var d=new Date(); d.setHours(0,0,0,0);
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function fmtShort(d){ return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); }
+  function fmtLong(d){ return d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}); }
+
+  var TODAY = parse(todayISO());
+
+  /* ---- today highlight (dynamic per visitor) ---- */
+  var todayCell = document.querySelector('.cell[data-date="'+todayISO()+'"]');
+  if (todayCell) todayCell.classList.add("today");
+
+  /* ---- next-pickup cards ---- */
+  function nextOf(type){
+    for (var i=0;i<EVENTS.length;i++){
+      var e=EVENTS[i];
+      if (e.types.indexOf(type)!==-1 && parse(e.date)>=TODAY) return parse(e.date);
     }
+    return null;
+  }
+  function relative(d){
+    var diff=Math.round((d-TODAY)/86400000);
+    if(diff===0) return "Today";
+    if(diff===1) return "Tomorrow";
+    if(diff>1&&diff<7) return "in "+diff+" days";
+    if(diff>=7&&diff<14) return "next week";
+    return "";
+  }
+  var cards=[
+    {t:"paper",label:"Paper"},
+    {t:"commingle",label:"Bottles & cans"},
+    {t:"bulk",label:"Furniture / bulk"},
+    {t:"garbage",label:"Trash"}
+  ];
+  document.getElementById("next").innerHTML=cards.map(function(c){
+    var d=nextOf(c.t);
+    var when=d?fmtShort(d):"—";
+    var rel=d?relative(d):"none left in 2026";
+    return '<div class="next-card"><div class="nl"><i style="background:'+TYPE[c.t].c+'"></i>'+c.label+
+           '</div><div class="nd">'+when+'</div><div class="nr">'+rel+'</div></div>';
+  }).join("");
+
+  /* ---- filters ---- */
+  var filters=document.getElementById("filters");
+  filters.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-f]"); if(!btn) return;
+    var f=btn.getAttribute("data-f");
+    filters.querySelectorAll(".chip").forEach(function(b){
+      var on=b===btn; b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    document.querySelectorAll("button.cell.match").forEach(function(c){c.classList.remove("match");});
+    if(f==="all"){ document.body.classList.remove("filtering"); return; }
+    document.body.classList.add("filtering");
+    document.querySelectorAll("button.cell.t-"+f).forEach(function(c){c.classList.add("match");});
   });
 
-  // Close other day popovers when opening one
-  document.querySelectorAll('details.cell').forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if (!d.open) return;
-      document.querySelectorAll('details.cell[open]').forEach(function(o){
-        if (o !== d) o.open = false;
-      });
-    });
+  /* ---- bottom sheet ---- */
+  var sheet=document.getElementById("sheet");
+  var backdrop=document.getElementById("backdrop");
+  var lastFocus=null;
+
+  function cap(s){ return s?s.charAt(0).toUpperCase()+s.slice(1):s; }
+  function openSheet(iso){
+    var e=byDate[iso]; if(!e) return;
+    var d=parse(iso);
+    var rel=relative(d);
+    var real=e.types.filter(function(t){ return t!=="holiday"; });
+    document.getElementById("sheet-title").textContent=fmtLong(d);
+    var sub = real.length
+      ? (rel?cap(rel)+" \u00b7 ":"")+"Curbside before 6:00 AM"
+      : "Recycling center closed"+(rel?" \u00b7 "+rel:"");
+    document.getElementById("sheet-sub").textContent=sub;
+    var html=e.types.map(function(t){
+      var T=TYPE[t];
+      var instr = (t==="holiday" && real.length===0) ? "No curbside collection today." : T.i;
+      return '<div class="pk"><span class="sw" style="background:'+T.c+'"></span>'+
+             '<div><div class="pt">'+T.l+'</div><div class="pi">'+instr+'</div></div></div>';
+    }).join("");
+    if(e.note){ html+='<div class="callout">'+e.note+'</div>'; }
+    if(real.length){
+      html+='<div class="setout"><i></i>Put it out the night before or by 6:00 AM.</div>';
+    }
+    document.getElementById("sheet-body").innerHTML=html;
+    backdrop.classList.add("show");
+    sheet.classList.add("show");
+  }
+  function closeSheet(){
+    sheet.classList.remove("show");
+    backdrop.classList.remove("show");
+    if(lastFocus){ try{lastFocus.focus();}catch(_){} lastFocus=null; }
+  }
+  document.getElementById("cal").addEventListener("click",function(e){
+    var btn=e.target.closest("button.cell[data-date]"); if(!btn) return;
+    lastFocus=btn; openSheet(btn.getAttribute("data-date"));
   });
+  backdrop.addEventListener("click",closeSheet);
+  document.getElementById("sheetclose").addEventListener("click",closeSheet);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 })();
 </script>
 </body>
